@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}How the model works{% endblock %}
+{% block content %}<div class="wrap" style="max-width:860px"><div class="pagehead"><h1>📊 How the model works</h1>
+  <p class="muted">Honest numbers, so you know what to trust.</p></div>
+  <div class="grid2"><div class="card"><div class="muted small">Best model (5-fold cross-validated)</div><div class="stat">{{ info.best }}</div>
+    <table><tr><th>Model</th><th>Accuracy</th></tr>{% for n, v in info.results.items %}<tr><td>{{ n }}</td><td>{% widthratio v 1 100 %}%</td></tr>{% endfor %}
+    <tr><td><i>Always guess most common class</i></td><td>{% widthratio info.baseline 1 100 %}%</td></tr></table></div>
+  <div class="card"><div class="muted small">Dataset</div><div class="stat">{{ info.rows }} rows</div>
+    <p class="small">Only <b>{{ info.unique_rows }}</b> unique answer combinations. Class counts: {% for k, v in info.classes.items %}{{ k }} {{ v }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p></div></div>
+  <div class="card" style="margin-top:18px"><h3>What this means</h3>
+    <ul class="small"><li>The model predicts the <code>care_options</code> column of a small survey file. That column is about care options, <b>not</b> a diagnosis.</li>
+    <li>Its accuracy is close to the “guess the most common answer” baseline, so it carries very little real signal. The earlier version showed a number that was inflated by +30 points; that has been removed.</li>
+    <li>Your calm level and suggestions come from a simple, transparent tally of your own answers plus your age group, <b>not</b> from this model. It is shown here for transparency only.</li>
+    <li>To get a model worth trusting you'd need a larger, real dataset with a clinically meaningful target.</li></ul></div></div>{% endblock %}

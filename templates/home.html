@@ -1,18 +1,40 @@
-
-
+{% extends "base.html" %}{% block title %}Feel lighter, one small step at a time{% endblock %}
 {% block content %}
-    <h2>New post</h2>
-    <form  action="{% url 'nvb'  %}" role="form" method="POST" >{% csrf_token %}
-        <input type="text" name="headline"></input>
-        <button type="submit" class="save btn btn-default">Save</button>
-    </form><br>
-	<form  action="{% url 'pac'  %}" role="form" method="POST" >{% csrf_token %}
-        <input type="text" name="headline1"></input>
-        <button type="submit" class="save btn btn-default">Save</button>
-    </form><br>
-	<form  action="{% url 'svm'  %}" role="form" method="POST" >{% csrf_token %}
-        <input type="text" name="headline2"></input>
-        <button type="submit" class="save btn btn-default">Save</button>
-    </form>
-	<a href="{% url 'nvb' %}">new_job</a>
+<section class="hero"><div class="wrap grid">
+  <div>
+    <span class="eyebrow">🌿 Telugu · हिन्दी · English</span>
+    <h1>A calm place for <span class="grad">your mind</span></h1>
+    <p class="lead">Take a one-minute, private check-in and get videos, music, reading and gentle exercises that suit how you feel, your age and your language.</p>
+    <div class="row">
+      <a class="btn" href="{% if user %}{% url 'assess' %}{% else %}{% url 'register' %}{% endif %}">Begin gently →</a>
+      <a class="btn ghost" href="{% url 'breathe' %}">Try one calming breath</a>
+    </div>
+    <p class="small muted" style="margin-top:14px">Free and private · Not a diagnosis · Need to talk to someone? Tele-MANAS <a href="tel:14416"><strong>14416</strong></a></p>
+  </div>
+  <div class="card"><div class="eyebrow">For today</div><h2 style="font-size:1.4rem">“{{ affirmation }}”</h2>
+    <div class="grid2" style="grid-template-columns:repeat(2,1fr);margin-top:18px">
+      <div><div class="stat">{{ counts.videos }}</div><div class="muted small">curated video guides</div></div>
+      <div><div class="stat">{{ counts.music }}</div><div class="muted small">music moods</div></div>
+      <div><div class="stat">{{ counts.articles }}</div><div class="muted small">articles & podcasts</div></div>
+      <div><div class="stat">{{ counts.exercises }}</div><div class="muted small">exercises</div></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><h2>Everything in one calm space</h2>
+  <div class="grid3">
+    <a class="card" href="{% url 'videos' %}" style="color:inherit"><div class="iconbox">🎬</div><h3>Motivational videos</h3><p class="muted">Telugu speakers like BR Shafi and Dantu Muralikrishna, Hindi talks, English TED-style talks and guided meditations.</p></a>
+    <a class="card" href="{% url 'music' %}" style="color:inherit"><div class="iconbox">🎵</div><h3>Music that matches your mood</h3><p class="muted">Calm, uplifting, motivational and sleep playlists in Telugu, Hindi, English and instrumental – open in YouTube, Spotify or YouTube Music.</p></a>
+    <a class="card" href="{% url 'articles' %}" style="color:inherit"><div class="iconbox">📖</div><h3>Articles & podcasts</h3><p class="muted">Trusted reading from WHO, NHS and the Government of India, plus Telugu and Hindi sources.</p></a>
+    <a class="card" href="{% url 'exercises' %}" style="color:inherit"><div class="iconbox">🧘</div><h3>Exercises & practices</h3><p class="muted">Breathing, grounding, yoga, movement, journaling and sleep routines with simple steps.</p></a>
+    <a class="card" href="{% url 'breathe' %}" style="color:inherit"><div class="iconbox">🫁</div><h3>Guided breathing</h3><p class="muted">An animated breathing coach (box, 4-7-8, calm breath) you can use anywhere.</p></a>
+    <a class="card" href="{% url 'help' %}" style="color:inherit"><div class="iconbox">❤️</div><h3>Get help</h3><p class="muted">Free 24×7 support: Tele-MANAS 14416, plus guidance on when to talk to a professional.</p></a>
+  </div></div></section>
+
+<section><div class="wrap"><div class="card">
+  <h2>How it works</h2>
+  <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div><b>1 · Check in</b><p class="muted">Six easy questions, one at a time. Choose your languages.</p></div>
+    <div><b>2 · See how you are</b><p class="muted">A gentle calm level and what matters most for you right now.</p></div>
+    <div><b>3 · Get your plan</b><p class="muted">Videos, songs, reading and exercises picked for your age, mood and language.</p></div>
+  </div></div></div></section>
 {% endblock %}

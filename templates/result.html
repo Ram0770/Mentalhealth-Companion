@@ -1,116 +1,30 @@
-{% load static %}
-<!DOCTYPE html>
-<!--
-Template Name: Besloor
-Author: <a href="https://www.os-templates.com/">OS Templates</a>
-Author URI: https://www.os-templates.com/
-Copyright: OS-Templates.com
-Licence: Free to use under our free template licence terms
-Licence URI: https://www.os-templates.com/template-terms
--->
-<html lang="">
-<!-- To declare your language - read more here: https://www.w3.org/International/questions/qa-html-language-declarations -->
-<head>
-<title>Besloor</title>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link href="{% static 'layout/styles/layout.css' %}" rel="stylesheet" type="text/css" media="all">
+{% extends "base.html" %}{% block title %}Your plan{% endblock %}
+{% block content %}<div class="wrap">
+<div class="pagehead"><h1>Your calm plan 🌿</h1><p class="muted">{{ a.created|date:"d M Y, H:i" }} · Languages: {{ lang_names|join:", " }} · <a href="{% url 'assess' %}">Retake check-in</a></p></div>
 
-</head>
-<style>
-#pageintro{
-     background-image: url('{% static 'images/demo/1.jpg' %}');
-     color: white;
-	  /* Full height */
+{% if crisis %}<div class="alert crisis" role="alert"><strong>You don't have to carry this alone.</strong>
+  It sounds like a lot is on your plate. Talking to someone you trust can really help. You can also call <a href="tel:{{ helpline.number }}"><b>Tele-MANAS {{ helpline.number }}</b></a> (free, 24×7, many languages). If you feel unsafe, call 112 or go to the nearest hospital. <a href="{% url 'help' %}">More ways to get help →</a></div><br>{% endif %}
 
-
-  /* Center and scale the image nicely */
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-     height: 750px;
-     padding: 100px 0 0 0;   
-     }
-</style>
-<body id="top" style="background-color:maroon;">
-<div class="bgded overlay" style="background-image:url('images/demo/backgrounds/01.png');"> 
-  <!-- ################################################################################################ -->
-  <div class="wrapper row0">
-    <div id="topbar" class="hoc clear"> 
-      <!-- ################################################################################################ -->
-      <div class="fl_left"> 
-        <!-- ################################################################################################ -->
-        
-        <!-- ################################################################################################ -->
-      </div>
-      <div class="fl_right"> 
-        <!-- ################################################################################################ -->
-        
-        <!-- ################################################################################################ -->
-      </div>
-      <!-- ################################################################################################ -->
-    </div>
-  </div>
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
- <div class="wrapper row1">
-   <header id="header" class="hoc clear"> 
-      <!-- ################################################################################################ -->
-      <div id="logo" class="fl_left">
-        <h1><a href="#">Mental Health Detection Using Machine Learning</a></h1>
-      </div>
-      <!-- ################################################################################################ -->
-      <nav id="mainav" class="fl_right">
-        <ul class="clear">
-          <li><a href="{% url 'dec'  %}">PassiveAgrressiveClassifier</a></li>
-					  <li><a href="{% url 'randomf' %}">RandomForestClassifier</a></li>
-          <li><a href="{% url 'nvb'  %}">Test the input</a>
-						<li><a href="{% url 'mnb' %}">Supportvectorclassifier</a></li>
-						<li><a href="{% url 'graph'  %}">AdaBoostClassifier</a></li>
-         
-        
-        </ul>
-      </nav>
-      <!-- ################################################################################################ -->
-    </header>
-  </div>
-<div id="pageintro" class="hoc clear" style="background-color:green;"> 
-    <!-- ################################################################################################ -->
-    <article class="center">
-      <footer><a class="btn" href="#">Mental Health :<h5>{{predictedvalue}}</h5></a></footer><br>
-	  <footer><a class="btn" href="https://www.nature.com/nature/articles"><h5>Article link</h5></a></footer>
-    </article>
-    <!-- ################################################################################################ -->
-  </div>
-  <!-- ################################################################################################ -->
-</div>
-<!-- End Top Background Image Wrapper -->
-
-
-<div class="wrapper row2">
-  <section class="hoc container clear"> 
-    <!-- ################################################################################################ -->
-    <div class="center btmspace-80">
-      
-    </div>
-   
-  </section>
+<div class="grid2">
+  <div class="card"><div class="row" style="gap:24px">
+    <div class="gauge lvl-{{ level }}" style="--v:{{ calm }}"><div><div><b>{{ calm }}</b><span>calm level</span></div></div></div>
+    <div style="flex:1;min-width:200px"><h2 style="margin-bottom:.2em">{{ title }}</h2><p class="muted" style="margin:0">{{ text }}</p></div></div>
+    {% if factors %}<p class="small" style="margin-top:16px"><b>What we picked for you:</b></p><div class="chips">{% for f in factors %}<span class="chip on" style="background:var(--brand)">{{ f.0 }}</span>{% endfor %}</div>{% endif %}
+    <p class="small muted">Your calm level is a simple, friendly summary of your answers, a self-check and not a diagnosis.</p></div>
+  <div class="card"><h2>Your 15-minute plan</h2><ol class="steps">
+    {% for p in plan %}<li><b>{% if p.kind == "exercise" %}{{ p.icon }} {{ p.title }} ({{ p.minutes }} min){% elif p.kind == "music" %}🎵 Listen: {{ p.title }}{% else %}🎬 Watch: {{ p.title }}{% endif %}</b><br><span class="small muted">{{ p.desc }}</span></li>{% endfor %}</ol>
+    <a class="btn small" href="{% url 'breathe' %}">Start with breathing</a></div>
 </div>
 
+<section><div role="tablist" class="tabs" aria-label="Suggestions">
+  <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">🎬 Videos</button>
+  <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">🎵 Music</button>
+  <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">📖 Articles</button>
+  <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false">🧘 Exercises</button></div>
+  <div class="panel" id="p1" role="tabpanel"><div class="grid3">{% for it in s.videos %}{% include "partials/card.html" %}{% endfor %}</div><p style="margin-top:16px"><a href="{% url 'videos' %}">Browse all videos →</a></p></div>
+  <div class="panel" id="p2" role="tabpanel" hidden><div class="grid3">{% for it in s.music %}{% include "partials/card.html" %}{% endfor %}</div><p style="margin-top:16px"><a href="{% url 'music' %}">Browse all music →</a></p></div>
+  <div class="panel" id="p3" role="tabpanel" hidden><div class="grid3">{% for it in s.articles %}{% include "partials/card.html" %}{% endfor %}</div><p style="margin-top:16px"><a href="{% url 'articles' %}">Browse all articles →</a></p></div>
+  <div class="panel" id="p4" role="tabpanel" hidden><div class="grid3">{% for it in s.exercises %}{% include "partials/card.html" %}{% endfor %}</div><p style="margin-top:16px"><a href="{% url 'exercises' %}">Browse all exercises →</a></p></div>
+</section>
 
-<div class="wrapper row5">
-  <div id="copyright" class="hoc clear"> 
-    <!-- ################################################################################################ -->
-  </div>
-</div>
-<a id="backtotop" href="#top"><i class="fas fa-chevron-up"></i></a>
-<!-- JAVASCRIPTS -->
-<script src="{% static 'layout/scripts/jquery.min.js' %}"></script>
-
-<script src="{% static 'layout/scripts/jquery.backtotop.js' %}"></script>
-
-<script src="{% static 'layout/scripts/jquery.mobilemenu.js' %}"></script>
-
-</body>
-</html>
+</div>{% endblock %}

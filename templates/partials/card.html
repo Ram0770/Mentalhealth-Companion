@@ -1,0 +1,32 @@
+{% load mh %}
+<article class="card item">
+  {% if it.kind == "video" and it.vid %}<a href="{{ it.url }}" target="_blank" rel="noopener"><img class="thumb" loading="lazy" src="https://img.youtube.com/vi/{{ it.vid }}/hqdefault.jpg" alt="Thumbnail: {{ it.title }}"></a>{% endif %}
+  <div class="row" style="gap:6px">
+    {% if it.kind == "exercise" %}<span class="icon-xl" aria-hidden="true">{{ it.icon }}</span><span class="pill">{{ it.type }}</span><span class="pill">{{ it.minutes }} min</span>
+    {% else %}<span class="pill {{ it.lang }}">{{ it.lang|langname }}</span>
+      {% if it.kind == "article" and it.verified %}<span class="pill any">✔ trusted source</span>{% endif %}{% endif %}
+  </div>
+  <h3>{{ it.title }}</h3>
+  {% if it.creator %}<div class="small muted">{{ it.creator }}</div>{% endif %}
+  {% if it.source %}<div class="small muted">{{ it.source }}</div>{% endif %}
+  <p class="small" style="margin:0">{{ it.desc }}</p>
+  {% if it.kind == "exercise" %}
+    <details><summary class="small" style="cursor:pointer;font-weight:700">Show steps</summary><ol class="steps small">{% for s in it.steps %}<li>{{ s }}</li>{% endfor %}</ol></details>
+  {% endif %}
+  {% if it.why %}<div class="why">Helps with: {{ it.why|join:", " }}</div>{% endif %}
+  <div class="embed"></div>
+  <div class="actions">
+    {% if it.kind == "music" %}
+      <a class="btn small" href="{{ it.url }}" target="_blank" rel="noopener">▶ YouTube</a>
+      <a class="btn small ghost" href="{{ it.spotify }}" target="_blank" rel="noopener">Spotify</a>
+      <a class="btn small ghost" href="{{ it.ytmusic }}" target="_blank" rel="noopener">YT Music</a>
+    {% elif it.kind == "video" %}
+      <a class="btn small" href="{{ it.url }}" target="_blank" rel="noopener">{% if it.is_search %}Watch on YouTube{% else %}▶ Watch{% endif %}</a>
+    {% elif it.kind == "article" %}
+      <a class="btn small" href="{{ it.url }}" target="_blank" rel="noopener">Read / listen</a>
+    {% elif it.kind == "exercise" and it.video %}
+      <a class="btn small ghost" href="{{ it.video }}" target="_blank" rel="noopener">Guided video</a>
+    {% endif %}
+    {% if yt_enabled and it.query and it.kind != "article" %}<button type="button" class="btn small ghost" data-play="{{ it.query }}">▶ Play here</button>{% endif %}
+  </div>
+</article>

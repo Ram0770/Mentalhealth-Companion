@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Check in with yourself{% endblock %}
+{% block content %}<div class="wrap" style="max-width:720px"><div class="pagehead"><h1>Let's check in 🌿</h1>
+  <p class="muted">Just a few easy questions, no right or wrong answers. Take your time.</p>
+  <div class="progress" aria-hidden="true"><i></i></div><div class="small muted" id="progText" aria-live="polite"></div></div>
+  <form method="post" id="assessForm" class="card">{% csrf_token %}
+    {% for q in questions %}
+    <div class="step {% if forloop.first %}active{% endif %}"><fieldset><legend><h2>{{ q.label }}</h2></legend>
+      <div class="seg">{% for o in q.options %}
+        <input type="radio" name="{{ q.key }}" id="{{ q.key }}_{{ o.0 }}" value="{{ o.0 }}" {% if forloop.first and False %}checked{% endif %}>
+        <label for="{{ q.key }}_{{ o.0 }}">{{ o.1 }}</label>{% endfor %}</div></fieldset></div>
+    {% endfor %}
+    <div class="step"><h2>Which languages do you enjoy?</h2>
+      <p class="muted">We'll pick videos, music and reading in these languages.</p>
+      <div class="seg langs">{% for code, name in langs %}
+        <input type="checkbox" name="lang" id="l_{{ code }}" value="{{ code }}" {% if code in prev_langs %}checked{% endif %}><label for="l_{{ code }}">{{ name }}</label>{% endfor %}</div>
+      <p style="margin-top:24px"><button class="btn">Show my calm plan →</button></p></div>
+    <div class="nav-steps"><button type="button" class="btn ghost small" id="backBtn" style="visibility:hidden">← Back</button><a class="small" href="{% url 'dashboard' %}">Not now</a></div>
+  </form>
+  <noscript><p class="small muted">Tip: without JavaScript all questions show at once; skipped ones are treated as neutral.</p></noscript></div>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load mh %}{% block title %}{{ title }}{% endblock %}
+{% block content %}<div class="wrap"><div class="pagehead"><h1>{{ icon }} {{ title }}</h1><p class="muted">{{ blurb }}</p>
+  {% if section != "exercises" %}<div class="chips" aria-label="Filter by language">
+    <a class="chip {% if not lang %}on{% endif %}" href="?{% if tag %}tag={{ tag }}{% endif %}">All languages</a>
+    {% for code, name in langs %}<a class="chip {% if lang == code %}on{% endif %}" href="?lang={{ code }}{% if tag %}&tag={{ tag }}{% endif %}">{{ name }}</a>{% endfor %}
+    {% if section == "music" %}<a class="chip {% if lang == 'any' %}on{% endif %}" href="?lang=any{% if tag %}&tag={{ tag }}{% endif %}">Instrumental</a>{% endif %}</div>{% endif %}
+  <div class="chips" aria-label="Filter by need"><a class="chip {% if not tag %}on{% endif %}" href="?{% if lang %}lang={{ lang }}{% endif %}">Any need</a>
+    {% for k, v in tags %}<a class="chip {% if tag == k %}on{% endif %}" href="?tag={{ k }}{% if lang %}&lang={{ lang }}{% endif %}">{{ v|capfirst }}</a>{% endfor %}</div></div>
+  <section style="padding-top:10px"><div class="grid3">{% for it in items %}{% include "partials/card.html" %}{% empty %}
+    <p class="muted">Nothing matches this filter yet – try “Any need” or “All languages”.</p>{% endfor %}</div>
+  {% if section == "videos" or section == "music" %}<p class="small muted" style="margin-top:20px">Cards open a live YouTube{% if section == "music" %}, Spotify or YouTube Music{% endif %} search so you always get current, working results.</p>{% endif %}</section></div>{% endblock %}

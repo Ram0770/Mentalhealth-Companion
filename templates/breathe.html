@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Breathe{% endblock %}
+{% block content %}<div class="wrap" style="max-width:640px"><div class="pagehead center"><h1>🫁 Guided breathing</h1>
+  <p class="muted">Follow the circle. Breathe in as it grows, out as it shrinks. Stop any time if you feel dizzy.</p></div>
+  <div class="card center"><div class="field" style="max-width:320px;margin:0 auto"><label for="pattern">Pattern</label>
+    <select id="pattern"><option value="calm">Calm breath – in 4, out 6</option><option value="box">Box breathing – 4·4·4·4</option><option value="478">4-7-8 – for sleep</option></select></div>
+    <div class="breath"><div class="orb" id="orb" aria-live="polite"><div><div id="orbLabel">Ready</div><div id="orbCount" style="font-size:2rem"></div></div></div></div>
+    <button class="btn" id="startBreath">Start</button><p class="small muted" id="rounds" style="margin-top:12px"></p></div>
+  <p class="small muted center" style="margin-top:14px">Prefer a spoken guide? <a href="https://www.youtube.com/results?search_query=guided+breathing+exercise+5+minutes" target="_blank" rel="noopener">Search guided videos</a></p></div>{% endblock %}

@@ -1,0 +1,47 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Mind Companion{% endblock %} · Mental Health Companion</title>
+<meta name="description" content="A gentle companion for your mind: motivational videos, music, articles and exercises in Telugu, Hindi and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("mh-text");if(t)document.documentElement.className=t}catch(e){}</script>
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+<link rel="icon" href="{% static 'emoji/1f33f.png' %}">
+</head>
+<body data-emoji="{% static 'emoji/' %}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><div class="bar">
+  <a class="brand" href="{% url 'home' %}"><span class="logo">🌿</span> Mind Companion</a>
+  <button class="burger" aria-label="Menu">☰</button>
+  <nav class="links" aria-label="Main">
+    <a href="{% url 'videos' %}" class="{% if request.path == '/videos/' %}on{% endif %}">Videos</a>
+    <a href="{% url 'music' %}" class="{% if request.path == '/music/' %}on{% endif %}">Music</a>
+    <a href="{% url 'articles' %}" class="{% if request.path == '/articles/' %}on{% endif %}">Articles</a>
+    <a href="{% url 'exercises' %}" class="{% if request.path == '/exercises/' %}on{% endif %}">Exercises</a>
+    <a href="{% url 'breathe' %}" class="{% if request.path == '/breathe/' %}on{% endif %}">Breathe</a>
+    <a href="{% url 'help' %}" class="{% if request.path == '/help/' %}on{% endif %}">Get help</a>
+    {% if user %}
+      <a href="{% url 'dashboard' %}" class="{% if request.path == '/dashboard/' %}on{% endif %}">Hi, {{ user.firstname }}</a>
+      <a class="btn small" href="{% url 'assess' %}">Check-in</a>
+      <a href="{% url 'logout' %}">Sign out</a>
+    {% else %}
+      <a href="{% url 'login' %}">Sign in</a>
+      <a class="btn small" href="{% url 'register' %}">Get started</a>
+    {% endif %}
+    <div class="tsize" role="group" aria-label="Text size"><button type="button" data-size="" aria-pressed="true" aria-label="Normal text">A</button><button type="button" data-size="t-lg" aria-pressed="false" aria-label="Large text" style="font-size:1.1em">A</button><button type="button" data-size="t-xl" aria-pressed="false" aria-label="Extra large text" style="font-size:1.25em">A</button></div>
+  </nav>
+</div></div></header>
+
+{% if messages %}<div class="wrap msgs">{% for m in messages %}<div class="msg {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}</div>{% endif %}
+
+<main id="main">{% block content %}{% endblock %}</main>
+
+<a class="sos" href="{% url 'help' %}" aria-label="Get help now">Need to talk? {{ helpline.number }}</a>
+<footer><div class="wrap">
+  <div><strong>Mind Companion</strong><br>A gentle self-care space. It is not a medical service or a diagnosis.<br>If things feel heavy, please reach out to a doctor or counsellor.</div>
+  <div>Tele-MANAS (free, 24×7, India): <a href="tel:{{ helpline.number }}"><strong>{{ helpline.number }}</strong></a><br><a href="{% url 'insights' %}">How the model works</a> · <a href="{% url 'help' %}">Get help</a></div>
+</div></footer>
+<script src="{% static 'js/app.js' %}"></script>
+</body></html>

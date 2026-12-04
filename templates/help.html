@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Get help{% endblock %}
+{% block content %}<div class="wrap" style="max-width:860px"><div class="pagehead"><h1>❤️ Get help</h1><p class="muted">Reaching out is a strong move. You can talk to someone right now, for free.</p></div>
+  <div class="alert crisis" style="margin-bottom:20px"><strong>{{ emergency }}</strong></div>
+  <div class="card"><h2>Tele-MANAS · {{ helpline.number }}</h2><p>{{ helpline.detail }}</p>
+    <div class="row"><a class="btn" href="tel:{{ helpline.number }}">📞 Call {{ helpline.number }}</a><a class="btn ghost" href="tel:18008914416">Or 1-800-891-4416</a><a class="btn ghost" href="{{ helpline.url }}" target="_blank" rel="noopener">About the service</a></div>
+    <p class="small muted" style="margin-top:12px">Calls are audio-based and can be answered in many Indian languages including Telugu and Hindi.</p></div>
+  <section style="padding-bottom:0"><div class="grid2">
+    <div class="card"><h3>Talk to a professional if…</h3><ul class="small"><li>Low mood, worry or loss of interest lasts more than two weeks</li><li>Sleep, appetite or work/study is clearly affected</li><li>You have thoughts of harming yourself – seek help immediately</li></ul></div>
+    <div class="card"><h3>While you wait</h3><ul class="small"><li><a href="{% url 'breathe' %}">Slow your breathing</a> for two minutes</li><li>Message or call someone you trust</li><li>Try a <a href="{% url 'exercises' %}">grounding exercise</a></li></ul></div></div></section></div>{% endblock %}
