@@ -11,6 +11,6 @@ import os
 
 from django.core.wsgi import get_wsgi_application
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "Mental Health Companion.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "mh.settings")
 
 application = get_wsgi_application()
